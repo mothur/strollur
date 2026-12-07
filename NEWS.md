@@ -1,3 +1,9 @@
+# strollur 0.1.5
+
+Bug Fixes:
+
+- `strollur_object$has_bin_taxonomy()` now checks classifications on the requested bin type.
+
 # strollur 0.1.4
 
 New Features:

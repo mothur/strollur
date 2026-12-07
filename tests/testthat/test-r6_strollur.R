@@ -16,9 +16,9 @@ test_that("dataset - intialize from read_mothur / print", {
   )
 
   expect_true(dataset_t$has_sequence_taxonomy())
-  expect_true(dataset_t$has_bin_taxonomy("otu"))
-  expect_true(dataset_t$has_bin_taxonomy("asv"))
-  expect_true(dataset_t$has_bin_taxonomy("phylotype"))
+  expect_false(dataset_t$has_bin_taxonomy("otu"))
+  expect_false(dataset_t$has_bin_taxonomy("asv"))
+  expect_false(dataset_t$has_bin_taxonomy("phylotype"))
 
   # add references, custom report and metadata
   contigs_report <- readRDS(strollur_example("miseq_contigs_report.rds"))
@@ -454,6 +454,9 @@ test_that("dataset - assign bins and bin_taxonomy", {
   )
 
   data$assign(table = otu_data, type = "bin_taxonomy")
+
+  expect_true(data$has_bin_taxonomy("otu"))
+  expect_false(data$has_bin_taxonomy("asv"))
 
   bin_tax_tidy <- data$report(type = "bin_taxonomy")
 
